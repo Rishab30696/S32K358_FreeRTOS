@@ -1,9 +1,9 @@
 /**
  * @file    main.c
- * @brief   Entry point for the NXP S32K358 + FreeRTOS demo.
+ * @brief   Entry point for the NXP S32K388 + FreeRTOS demo.
  *
  * Boot flow:
- *   Reset_Handler (startup_s32k358.c)
+ *   Reset_Handler (startup_s32k388.c)
  *     -> SystemInit()            (watchdog off, FPU on, VTOR)
  *     -> main()                  (this file)
  *          -> board_init()

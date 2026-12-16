@@ -1,5 +1,5 @@
 # =============================================================================
-#  CMake toolchain file for S32K358 (Arm Cortex-M7) - arm-none-eabi-gcc
+#  CMake toolchain file for S32K388 (Arm Cortex-M7) - arm-none-eabi-gcc
 #
 #  Usage (from Git Bash / MSYS2 / WSL):
 #     cmake -B build -G "Unix Makefiles" \

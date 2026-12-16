@@ -1,6 +1,6 @@
 /**
  * @file    app_tasks.h
- * @brief   FreeRTOS demo application entry point for the S32K358.
+ * @brief   FreeRTOS demo application entry point for the S32K388.
  */
 #ifndef APP_TASKS_H
 #define APP_TASKS_H

@@ -1,6 +1,6 @@
 /**
  * @file    board.c
- * @brief   Weak board-support hooks for the S32K358 FreeRTOS demo.
+ * @brief   Weak board-support hooks for the S32K388 FreeRTOS demo.
  *
  * Override any of these with strong definitions once the NXP Real-Time
  * Drivers (RTD) are integrated.  For example, to drive a real GPIO LED:

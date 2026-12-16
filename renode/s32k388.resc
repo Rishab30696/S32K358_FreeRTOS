@@ -1,0 +1,19 @@
+:name: S32K388 EVB - FreeRTOS firmware
+:description: Load the project ELF on Renode's S32K388 EVB model
+
+using sysbus
+$name?="S32K388 EVB"
+mach create $name
+
+include @platforms/boards/nxp-s32k388evb.repl
+showAnalyzer sysbus.lpuart2
+
+$elf?=@build/s32k388_freertos.elf
+
+macro reset
+"""
+    sysbus LoadELF $elf
+    sysbus.cpu0 VectorTableOffset `sysbus GetSymbolAddress "g_pfnVectors"`
+"""
+
+runMacro $reset

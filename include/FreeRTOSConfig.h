@@ -1,6 +1,6 @@
 /**
  * @file    FreeRTOSConfig.h
- * @brief   FreeRTOS V10.0.1 configuration for the NXP S32K358 (Cortex-M7).
+ * @brief   FreeRTOS V10.0.1 configuration for the NXP S32K388 (Cortex-M7).
  *
  * Tick source : Cortex-M7 SysTick, clocked from the core clock.
  * Port        : portable/GCC/ARM_CM7/r0p1 (hardware FPU required).
@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-/* Defined in startup/system_s32k358.c and updated by SystemInit(). */
+/* Defined in startup/system_s32k388.c and updated by SystemInit(). */
 extern uint32_t SystemCoreClock;
 
 /* Called from configASSERT(). Implemented in main.c. */
@@ -95,7 +95,7 @@ extern void vAssertCalled(const char *pcFile, unsigned long ulLine);
 
 /* -------------------------------------------------------------------------
  * Map the FreeRTOS port exception handlers onto the CMSIS vector names used
- * by startup_s32k358.c.
+ * by startup_s32k388.c.
  * ---------------------------------------------------------------------- */
 #define vPortSVCHandler                         SVC_Handler
 #define xPortPendSVHandler                      PendSV_Handler

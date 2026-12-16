@@ -1,10 +1,10 @@
 # =============================================================================
-#  build.ps1  -  Native PowerShell build for S32K358_FreeRTOS
+#  build.ps1  -  Native PowerShell build for S32K388_FreeRTOS
 #
 #  Builds the Cortex-M7 image with arm-none-eabi-gcc without needing bash/make.
 #
 #  Usage (from the project folder, or call by path):
-#     .\build.ps1              # incremental build -> build\s32k358_freertos.elf
+#     .\build.ps1              # incremental build -> build\s32k388_freertos.elf
 #     .\build.ps1 -Clean       # clean then build
 #     .\build.ps1 -Cross "C:\path\to\gcc\bin"   # explicit toolchain folder
 #
@@ -78,18 +78,18 @@ foreach ($s in $srcs) {
 }
 
 # --- Link --------------------------------------------------------------------
-$elf     = Join-Path $Build "s32k358_freertos.elf"
-$hex     = Join-Path $Build "s32k358_freertos.hex"
-$binFile = Join-Path $Build "s32k358_freertos.bin"
-$map     = "build/s32k358_freertos.map"
+$elf     = Join-Path $Build "s32k388_freertos.elf"
+$hex     = Join-Path $Build "s32k388_freertos.hex"
+$binFile = Join-Path $Build "s32k388_freertos.bin"
+$map     = "build/s32k388_freertos.map"
 
 $ldflags = $mcu + @(
-            "-T","s32k358_flash.ld",
+            "-T","s32k388_flash.ld",
             "-Wl,--gc-sections","-Wl,--cref",
             "-Wl,-Map=$map","-Wl,--print-memory-usage",
             "--specs=nano.specs","--specs=nosys.specs")
 
-Write-Host "LD  s32k358_freertos.elf"
+Write-Host "LD  s32k388_freertos.elf"
 & $gcc @objs @ldflags -o $elf
 if ($LASTEXITCODE -ne 0) { throw "Link failed." }
 

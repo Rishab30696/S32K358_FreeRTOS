@@ -1,6 +1,6 @@
 /**
  * @file    board.h
- * @brief   Board-support hooks for the S32K358 FreeRTOS demo.
+ * @brief   Board-support hooks for the S32K388 FreeRTOS demo.
  *
  * These are intentionally minimal and implemented as weak no-ops so the
  * project builds and runs with no external SDK.  Provide strong definitions

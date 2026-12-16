@@ -1,15 +1,15 @@
 # =============================================================================
-#  S32K358 + FreeRTOS  -  CMake build
+#  S32K388 + FreeRTOS  -  CMake build
 #
 #  Configure & build (Git Bash / MSYS2 / WSL):
 #     cmake -B build -G "Unix Makefiles" \
 #           -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake
 #     cmake --build build
 #
-#  Outputs: build/s32k358_freertos.elf / .hex / .bin
+#  Outputs: build/s32k388_freertos.elf / .hex / .bin
 # =============================================================================
 cmake_minimum_required(VERSION 3.20)
-project(s32k358_freertos C ASM)
+project(s32k388_freertos C ASM)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -18,8 +18,8 @@ set(CMAKE_C_EXTENSIONS ON)          # needed for GNU designator ranges
 set(MCU_FLAGS -mcpu=cortex-m7 -mthumb -mfpu=fpv5-d16 -mfloat-abi=hard)
 
 set(SOURCES
-    startup/startup_s32k358.c
-    startup/system_s32k358.c
+    startup/startup_s32k388.c
+    startup/system_s32k388.c
     src/main.c
     src/app_tasks.c
     src/board.c
@@ -50,7 +50,7 @@ target_compile_options(${PROJECT_NAME}.elf PRIVATE
     -ffunction-sections -fdata-sections -fno-common
 )
 
-set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/s32k358_flash.ld)
+set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/s32k388_flash.ld)
 
 target_link_options(${PROJECT_NAME}.elf PRIVATE
     ${MCU_FLAGS}
