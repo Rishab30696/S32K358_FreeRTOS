@@ -1,21 +1,17 @@
 /**
- * @file    system_s32k358.c
- * @brief   Minimal system/clock bring-up for the NXP S32K358 (Cortex-M7).
+ * @file    system_s32k388.c
+ * @brief   Minimal system/clock bring-up for the NXP S32K388 (Cortex-M7).
  */
-#include "system_s32k358.h"
+#include "system_s32k388.h"
 
 /* -------------------------------------------------------------------------
  * Private register definitions (avoids a dependency on the full NXP SDK).
  * ---------------------------------------------------------------------- */
 
-/* Fast Internal RC (FIRC) frequency on S32K3xx family.
- * VERIFY against the S32K358 reference manual / datasheet for your part;
- * this is the reset clock the core runs from before any PLL configuration. */
-#define S32K358_FIRC_HZ         (16000000UL)
+/* S32K388 reset clock is the 48 MHz FIRC, before PLL configuration. */
+#define S32K388_FIRC_HZ         (48000000UL)
 
-/* Core/AIPS slow clock divider at reset (RCU). On S32K3 the reset core clock
- * is FIRC divided by a fixed value; this assumes the reset divider is 1. */
-#define S32K358_RESET_CORE_HZ   (S32K358_FIRC_HZ)
+#define S32K388_RESET_CORE_HZ   (S32K388_FIRC_HZ)
 
 /* Software Watchdog Timer (SWT) - S32K3xx peripheral base and registers.
  *   SWT_CR : control register
@@ -42,7 +38,7 @@
 /* -------------------------------------------------------------------------
  * Public data
  * ---------------------------------------------------------------------- */
-uint32_t SystemCoreClock = S32K358_RESET_CORE_HZ;
+uint32_t SystemCoreClock = S32K388_RESET_CORE_HZ;
 
 /* -------------------------------------------------------------------------
  * Private helpers
@@ -81,10 +77,8 @@ static void fpu_enable(void)
 
 void SystemInit(void)
 {
-    /* Keep the vector table pointing at the image in program flash. The
-     * boot ROM fetches the initial MSP/PC from flash, but VTOR must be set
-     * explicitly so exceptions use our table once we leave the ROM. */
-    SCB_VTOR = (uint32_t)0x00400000UL;
+    /* S32K388 reserves the first 4 KiB of PFLASH for its boot header. */
+    SCB_VTOR = (uint32_t)0x00401000UL;
 
     /* Turn the watchdog off before it can reset the application. */
     swt_disable();
@@ -94,7 +88,7 @@ void SystemInit(void)
 
     /* Publish the reset (FIRC) core clock. Replace with real clock-tree
      * initialisation for accurate SysTick timing at higher frequencies. */
-    SystemCoreClock = S32K358_RESET_CORE_HZ;
+    SystemCoreClock = S32K388_RESET_CORE_HZ;
 
     __asm volatile ("dsb");
     __asm volatile ("isb");

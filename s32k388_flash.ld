@@ -1,34 +1,32 @@
 /*
- * GNU ld linker script for NXP S32K358 (Arm Cortex-M7, 8 MB program flash)
+ * GNU ld linker script for NXP S32K388 (Arm Cortex-M7).
  *
  * Memory map (from S32K3xx reference manual / AN14893 "S32K3xx Linker File and
  * Startup Code" and AN13388 "S32K3 Memories Guide"):
  *
- *   0x00000000 - 0x0000FFFF   64 KB   ITCM (instruction TCM)
- *   0x20000000 - 0x2001FFFF  128 KB   DTCM (data TCM)
+ *   0x00000000 - 0x00007FFF   32 KB   ITCM (instruction TCM)
+ *   0x20000000 - 0x2000FFFF   64 KB  DTCM (data TCM)
  *   0x00400000 - 0x00BFFFFF    8 MB   Program flash (PFLASH)
  *   0x10000000 - 0x1001FFFF  128 KB   Data flash / EEPROM (DFLASH)
- *   0x20400000 - ...         ~960 KB  SRAM (ECC), follows the TCM in the RAM space
+ *   0x20400000 - 0x204BFFFF  768 KB  Shared SRAM
  *
- * The upper 176 KB of program flash is reserved by NXP for the secure Boot
- * Assist Flash (sBAF) and HSE firmware (0x00BC0000 - 0x00BFFFFF).  It is
- * therefore subtracted from the usable PFLASH length below.
+ * The first 4 KiB of PFLASH is reserved for the boot header and the upper
+ * 176 KiB for HSE. This image starts at 0x00401000; it does not generate the
+ * boot header required for standalone boot on physical hardware.
  *
- * NOTE: The SRAM length is set to the full S32K358 SRAM budget
- * (1.125 MB total RAM - 64 KB ITCM - 128 KB DTCM = 960 KB).  Trim the LENGTH
- * value if your exact part/package exposes fewer SRAM banks.  Verify against
- * the memory map of your specific ordering code in the reference manual.
+ * Confirm the flash/HSE layout against the exact S32K388 ordering code and
+ * security configuration before programming physical hardware.
  */
 
 ENTRY(Reset_Handler)
 
 MEMORY
 {
-    ITCM   (rx)  : ORIGIN = 0x00000000, LENGTH = 0x00010000   /*  64 KB  */
-    DTCM   (rw)  : ORIGIN = 0x20000000, LENGTH = 0x00020000   /* 128 KB  */
-    PFLASH (rx)  : ORIGIN = 0x00400000, LENGTH = 0x007D4000   /*   8 MB - 176 KB (sBAF + HSE) */
+    ITCM   (rx)  : ORIGIN = 0x00000000, LENGTH = 0x00008000   /*  32 KB  */
+    DTCM   (rw)  : ORIGIN = 0x20000000, LENGTH = 0x00010000   /*  64 KB  */
+    PFLASH (rx)  : ORIGIN = 0x00401000, LENGTH = 0x007D3000   /* 8 MB - 4 KiB header - 176 KiB HSE */
     DFLASH (r)   : ORIGIN = 0x10000000, LENGTH = 0x00020000   /* 128 KB  */
-    SRAM   (rwx) : ORIGIN = 0x20400000, LENGTH = 0x000F0000   /* ~960 KB */
+    SRAM   (rwx) : ORIGIN = 0x20400000, LENGTH = 0x000C0000   /* 768 KB  */
 }
 
 /* Highest address of the main stack (grows down from top of SRAM). */
@@ -39,9 +37,8 @@ _Min_Stack_Size = 0x00000800;   /* 2 KB main/ISR stack */
 
 SECTIONS
 {
-    /* ---- Vector table: must be the first thing in flash so the boot ROM /
-     *      reset vector fetch finds MSP and PC at 0x00400000. ------------- */
-    .isr_vector :
+    /* The S32K388 boot header occupies PFLASH before this vector table. */
+    .isr_vector : ALIGN(1024)
     {
         . = ALIGN(4);
         KEEP(*(.isr_vector))

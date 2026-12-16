@@ -1,10 +1,10 @@
 /**
- * @file    startup_s32k358.c
- * @brief   Startup code for the NXP S32K358 (Arm Cortex-M7, GCC).
+ * @file    startup_s32k388.c
+ * @brief   Startup code for the NXP S32K388 (Arm Cortex-M7, GCC).
  *
  * Responsibilities:
- *   - Provide the initial vector table (placed at the start of program
- *     flash by the linker script).
+ *   - Provide the initial vector table (placed after the S32K388 boot header
+ *     by the linker script).
  *   - Implement Reset_Handler: copy .data from flash to SRAM, zero .bss,
  *     run SystemInit(), then branch to main().
  *
@@ -13,12 +13,12 @@
  * canonical CMSIS names (SVC_Handler, PendSV_Handler, SysTick_Handler) so the
  * vector table below can reference them directly.
  *
- * Peripheral-IRQ entries all default to Default_Handler.  To service a real
+ * Peripheral-IRQ entries all default to Default_Handler. To service a real
  * peripheral interrupt, add a strong handler with the exact name/number from
- * the S32K358 interrupt vector table (reference manual) at that index.
+ * the S32K388 interrupt vector table (reference manual) at that index.
  */
 #include <stdint.h>
-#include "system_s32k358.h"
+#include "system_s32k388.h"
 
 /* Symbols defined by the linker script. */
 extern uint32_t __initial_sp;   /* top of SRAM (initial MSP)                */
@@ -28,10 +28,9 @@ extern uint32_t _edata;         /* .data end                                */
 extern uint32_t __bss_start__;  /* .bss start                               */
 extern uint32_t __bss_end__;    /* .bss end                                 */
 
-/* Number of external (NVIC) interrupt lines. Cortex-M7 supports up to 240.
- * S32K358 exposes its own count; extra unused entries are harmless. */
-#define S32K358_IRQ_COUNT   (240U)
-#define S32K358_VECTOR_COUNT (16U + S32K358_IRQ_COUNT)
+/* Number of external (NVIC) interrupt lines. Cortex-M7 supports up to 240. */
+#define S32K388_IRQ_COUNT    (240U)
+#define S32K388_VECTOR_COUNT (16U + S32K388_IRQ_COUNT)
 
 /* Provided by the FreeRTOS ARM_CM7 port (renamed via FreeRTOSConfig.h). */
 extern void SVC_Handler(void);
@@ -59,9 +58,9 @@ int main(void);
  * well supported by arm-none-eabi-gcc.
  * ---------------------------------------------------------------------- */
 __attribute__((section(".isr_vector"), used))
-const void * const g_pfnVectors[S32K358_VECTOR_COUNT] =
+const void * const g_pfnVectors[S32K388_VECTOR_COUNT] =
 {
-    [0 ... (S32K358_VECTOR_COUNT - 1U)] = (const void *)Default_Handler,
+    [0 ... (S32K388_VECTOR_COUNT - 1U)] = (const void *)Default_Handler,
 
     [0]  = (const void *)&__initial_sp,      /* Initial Main Stack Pointer   */
     [1]  = (const void *)Reset_Handler,      /* Reset                        */

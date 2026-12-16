@@ -1,15 +1,16 @@
 /**
- * @file    system_s32k358.h
- * @brief   Minimal system/clock support for the NXP S32K358 (Cortex-M7).
+ * @file    system_s32k388.h
+ * @brief   Minimal system/clock support for the NXP S32K388 (Cortex-M7).
  *
  * This is a bring-up layer only.  It does NOT configure the PLL/clock tree.
- * After reset the S32K358 runs from the Fast Internal RC (FIRC) oscillator.
+ * After reset the S32K388 runs from the 48 MHz Fast Internal RC (FIRC)
+ * oscillator.
  * For production timing, replace SystemInit() with the NXP Real-Time Drivers
  * (Clock_Ip / Mcu) initialisation and make sure SystemCoreClock is updated to
  * the resulting core clock so the FreeRTOS SysTick reload is correct.
  */
-#ifndef SYSTEM_S32K358_H
-#define SYSTEM_S32K358_H
+#ifndef SYSTEM_S32K388_H
+#define SYSTEM_S32K388_H
 
 #include <stdint.h>
 
@@ -32,7 +33,7 @@ extern uint32_t SystemCoreClock;
  * reset, and publishes the current core clock in SystemCoreClock.
  *
  * @note  The SWT disable sequence should be re-validated against the
- *        reference manual for your exact S32K358 ordering code.
+ *        reference manual for your exact S32K388 ordering code.
  */
 void SystemInit(void);
 
@@ -40,4 +41,4 @@ void SystemInit(void);
 }
 #endif
 
-#endif /* SYSTEM_S32K358_H */
+#endif /* SYSTEM_S32K388_H */

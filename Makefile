@@ -1,10 +1,10 @@
 # =============================================================================
-#  S32K358 + FreeRTOS  -  GCC Makefile
+#  S32K388 + FreeRTOS  -  GCC Makefile
 #
 #  Cross-builds a Cortex-M7 image with arm-none-eabi-gcc.
 #
 #  Usage (from a POSIX shell: Git Bash / MSYS2 / WSL):
-#     make            # build  build/s32k358_freertos.elf/.hex/.bin
+#     make            # build  build/s32k388_freertos.elf/.hex/.bin
 #     make size       # print section sizes
 #     make clean
 #
@@ -12,7 +12,7 @@
 #     make CROSS=arm-none-eabi-
 # =============================================================================
 
-TARGET   := s32k358_freertos
+TARGET   := s32k388_freertos
 
 # Toolchain: use PATH if present, otherwise the PlatformIO GCC bundle.
 CROSS ?= arm-none-eabi-
@@ -50,7 +50,7 @@ CFLAGS  := $(MCU) $(INCLUDES) \
            -ffunction-sections -fdata-sections -fno-common \
            -MMD -MP
 
-LDSCRIPT := s32k358_flash.ld
+LDSCRIPT := s32k388_flash.ld
 LDFLAGS  := $(MCU) -T $(LDSCRIPT) \
             -Wl,--gc-sections -Wl,--cref \
             -Wl,-Map=$(BUILD)/$(TARGET).map -Wl,--print-memory-usage \
