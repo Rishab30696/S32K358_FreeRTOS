@@ -15,6 +15,7 @@
 
 #include "board.h"
 #include "app_tasks.h"
+#include "diagnostics.h"
 
 /**
  * @brief FreeRTOS assertion trap.
@@ -26,6 +27,7 @@
 void vAssertCalled(const char *pcFile, unsigned long ulLine)
 {
     taskDISABLE_INTERRUPTS();
+    diagnostics_report_assert(pcFile, ulLine);
     board_assert_halt(pcFile, ulLine);
     for (;;)
     {

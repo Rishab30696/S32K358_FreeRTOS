@@ -23,6 +23,7 @@ set(SOURCES
     src/main.c
     src/app_tasks.c
     src/board.c
+    src/diagnostics.c
     freertos/Source/list.c
     freertos/Source/queue.c
     freertos/Source/tasks.c

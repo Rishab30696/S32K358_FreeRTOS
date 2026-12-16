@@ -40,3 +40,9 @@ __attribute__((weak)) void board_assert_halt(const char *file, unsigned long lin
         __asm volatile ("nop");
     }
 }
+
+/* Weak: diagnostics can be observed through the debugger or a board override. */
+__attribute__((weak)) void board_diagnostics_output(const char *line)
+{
+    (void)line;
+}
