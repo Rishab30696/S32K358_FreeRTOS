@@ -16,6 +16,7 @@
 
 #include "app_tasks.h"
 #include "board.h"
+#include "diagnostics.h"
 
 /* Demo tuning. */
 #define DEMO_PRODUCER_PERIOD_MS   ( 250U )
@@ -111,6 +112,9 @@ void app_init(void)
 
     xResult = xTimerStart(xHeartbeat, 0U);
     configASSERT(xResult == pdPASS);
+
+    /* Create the periodic runtime diagnostics task after demo resources. */
+    diagnostics_init();
 }
 
 /* -------------------------------------------------------------------------
@@ -132,8 +136,7 @@ void vApplicationMallocFailedHook(void)
 
 void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
 {
-    (void)xTask;
-    (void)pcTaskName;
+    diagnostics_report_stack_overflow(xTask, pcTaskName);
     taskDISABLE_INTERRUPTS();
     board_assert_halt(__FILE__, __LINE__);
 }

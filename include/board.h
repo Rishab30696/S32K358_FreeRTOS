@@ -25,6 +25,9 @@ void board_led_toggle(void);
 /** Report a FreeRTOS assertion failure (weak: busy-loops by default). */
 void board_assert_halt(const char *file, unsigned long line);
 
+/** Write one NUL-terminated diagnostics line (weak: no-op by default). */
+void board_diagnostics_output(const char *line);
+
 #ifdef __cplusplus
 }
 #endif

@@ -40,7 +40,8 @@ S32K358_FreeRTOS/
 ├── src/
 │   ├── main.c                Entry point + configASSERT trap
 │   ├── app_tasks.c           Demo tasks / timer / kernel hooks
-│   └── board.c               Weak board hooks (LED, assert halt)
+│   ├── diagnostics.c         Heap/task stack diagnostics
+│   └── board.c               Weak board hooks (LED, assert, diagnostics)
 └── freertos/                 Vendored FreeRTOS V10.0.1
     └── Source/
         ├── *.c, include/*.h  Kernel
@@ -110,6 +111,9 @@ JLinkExe -device S32K358 -if SWD -speed 4000 -autoconnect 1 \
 * **Board hooks:** `board_init()`, `board_led_toggle()` and
   `board_assert_halt()` are weak no-ops. Provide strong definitions (e.g. GPIO
   via `Siul2_Dio`, UART via `Lpuart_Uart`) to drive real hardware.
+* **Diagnostics:** `board_diagnostics_output()` is a weak no-op. Override it
+  with a UART, RTT, semihosting, or other output implementation to receive a
+  heap/task snapshot every five seconds and assertion/stack-overflow reports.
 * **Peripheral IRQs:** all default to `Default_Handler`. Add strong handlers at
   the correct vector index (from the S32K358 interrupt map) and use
   `...FromISR()` APIs at `configMAX_SYSCALL_INTERRUPT_PRIORITY` or lower.
